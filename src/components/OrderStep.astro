@@ -7,7 +7,7 @@ interface Props {
 const { title, description, number } = Astro.props;
 ---
 
-<article class="step">
+<article class="step" data-reveal>
   <div class="step-number">{number}</div><div class="step-content">
     <h3>{title}</h3><p>{description}</p>
   </div>
