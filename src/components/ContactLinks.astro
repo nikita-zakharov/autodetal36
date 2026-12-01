@@ -3,23 +3,35 @@ import { withBase } from "../utils/paths";
 import { contacts } from "../data/site";
 interface Props {
   phoneLabel?: string;
+  maxIconOnly?: boolean;
+  phoneIconOnly?: boolean;
 }
-const { phoneLabel = contacts.phone } = Astro.props;
+const {
+  phoneLabel = contacts.phone,
+  maxIconOnly = false,
+  phoneIconOnly = false,
+} = Astro.props;
 ---
 
 <a
   class="btn btn-primary"
   href={contacts.phoneHref}
   title={`Позвонить ${contacts.phone}`}
+  aria-label={phoneIconOnly ? `Позвонить ${contacts.phone}` : undefined}
   ><span class="btn-icon btn-icon-phone" aria-hidden="true"></span>{
-    phoneLabel
+    phoneIconOnly ? <span class="phone-label">{phoneLabel}</span> : phoneLabel
   }</a
 >
-<a class="btn btn-ghost" href={contacts.maxUrl} rel="noreferrer" target="_blank"
+<a
+  class="btn btn-ghost"
+  href={contacts.maxUrl}
+  rel="noreferrer"
+  target="_blank"
+  aria-label={maxIconOnly ? "Написать в MAX" : undefined}
   ><img
     class="btn-icon"
     src={withBase("/assets/icons/MAX.svg")}
     alt=""
     aria-hidden="true"
-  />Написать в MAX</a
+  />{maxIconOnly ? "MAX" : "Написать в MAX"}</a
 >

@@ -9,6 +9,7 @@ import Brands from "../components/sections/Brands.astro";
 import Categories from "../components/sections/Categories.astro";
 import OrderSteps from "../components/sections/OrderSteps.astro";
 import Pickup from "../components/sections/Pickup.astro";
+import Faq from "../components/sections/Faq.astro";
 import ContactSection from "../components/sections/ContactSection.astro";
 ---
 
@@ -17,12 +18,20 @@ import ContactSection from "../components/sections/ContactSection.astro";
   <main id="top">
     <Hero />
     <Advantages />
-    <Brands />
     <Categories />
+    <Brands />
     <OrderSteps />
     <Pickup />
+    <Faq />
     <ContactSection />
   </main>
   <Footer />
+  <a class="btn btn-ghost back-to-top" href="#" aria-label="Наверх" title="Наверх">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </a>
   <PhotoDialog />
 </BaseLayout>
+
+<script src="../scripts/reveal.js"></script>
