@@ -1,11 +1,22 @@
 ---
 import ContactLinks from "../ContactLinks.astro";
+import { Picture } from "astro:assets";
+import heroImage from "../../assets/hero-parts-transparent.webp";
 ---
 
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div data-reveal>
       <div class="eyebrow"><span class="dot"></span> Воронеж</div>
+      <div class="micro">
+        <span class="working-hours">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 7v5l3.2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          По будням с 09:00 до 18:00
+        </span>
+      </div>
       <h1>Найдём нужную автозапчасть <em>по выгодной цене</em></h1>
       <ul class="lead hero-benefits">
         <li>Проверим каталоги поставщиков</li>
@@ -16,10 +27,19 @@ import ContactLinks from "../ContactLinks.astro";
       <div class="actions">
         <ContactLinks phoneLabel="Позвонить" />
       </div>
-      <div class="micro">
-        <span><b class="check">✓</b> Сравниваем предложения поставщиков</span
-        ><span><b class="check">✓</b> Проверяем совместимость по VIN</span>
-      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <Picture
+        src={heroImage}
+        formats={["avif", "webp"]}
+        fallbackFormat="webp"
+        widths={[360, 600, 965]}
+        sizes="(max-width: 420px) calc(100vw - 30px), (max-width: 850px) 390px, (max-width: 1200px) 47vw, 560px"
+        quality={50}
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
   </div>
 </section>

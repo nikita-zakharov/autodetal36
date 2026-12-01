@@ -1,13 +1,23 @@
 ---
-import { withBase } from "../utils/paths";
+import { Image } from "astro:assets";
+import logo from "../assets/logo.webp";
+interface Props {
+  priority?: boolean;
+}
+const { priority = false } = Astro.props;
 ---
 
 <a class="brand" href="#top" aria-label="АвтоДеталь36 — на главную">
-  <img
+  <Image
     class="brand-logo"
-    src={withBase("/assets/branding/logo.webp")}
-    width="1200"
-    height="194"
+    src={logo}
+    width={250}
+    widths={[250, 500, 750]}
+    sizes="250px"
+    format="webp"
+    quality={85}
+    loading={priority ? "eager" : "lazy"}
+    fetchpriority={priority ? "high" : "auto"}
     alt="АвтоДеталь36 — автозапчасти, Воронеж"
   />
 </a>

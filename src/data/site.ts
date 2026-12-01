@@ -7,6 +7,7 @@ export const contacts = {
     "https://max.ru/u/f9LHodD0cOLM3jA3yEmlcOdHFzSdpGSvL3tle4wLrSQ1xEzNPf2kaEcydnc",
   address: "ул. Саврасова, 86, павильон 2",
   city: "Воронеж",
+  workingHours: "пн–пт, 09:00–18:00",
   routeUrl: "https://yandex.ru/maps/?rtext=~51.611271,39.217176&rtt=auto",
   mapUrl:
     "https://yandex.ru/map-widget/v1/?ll=39.217176%2C51.611271&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCgo1MjQ4NzczMTk2Ej_QoNC-0YHRgdC40Y8sINCS0L7RgNC-0L3QtdC2LCDRg9C70LjRhtCwINCh0LDQstGA0LDRgdC-0LLQsCwgODYiCg1i3hxCFfFxTkI%2C&z=16.49",

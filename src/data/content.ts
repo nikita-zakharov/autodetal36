@@ -1,87 +1,140 @@
+import imageLadaPng from "../assets/logos/lada.png";
+import imageToyotaLogoPng from "../assets/logos/toyota-logo.png";
+import imageBmwLogoPng from "../assets/logos/bmw-logo.png";
+import imageMazdaLogoPng from "../assets/logos/mazda-logo.png";
+import imageKiaLogoPng from "../assets/logos/kia-logo.png";
+import imageHyundaiLogoPng from "../assets/logos/hyundai-logo.png";
+import imageVolkswagenLogoPng from "../assets/logos/volkswagen-logo.png";
+import imageMercedesBenzLogoPng from "../assets/logos/mercedes-benz-logo.png";
+import imageChevroletLogoPng from "../assets/logos/chevrolet-logo.png";
+import imageFordLogoPng from "../assets/logos/ford-logo.png";
+import imageHondaLogoPng from "../assets/logos/honda-logo.png";
+import imageNissanLogoPng from "../assets/logos/nissan-logo.png";
+import imageBrakePadsWebp from "../assets/categories/brake-pads.webp";
+import imageMaintenancePartsWebp from "../assets/categories/maintenance-parts.webp";
+import imageBrakeDiscsWebp from "../assets/categories/brake-discs.webp";
+import imageSuspensionWebp from "../assets/categories/suspension.webp";
+import imageSteeringWebp from "../assets/categories/steering.webp";
+import imageEngineWebp from "../assets/categories/engine.webp";
+import imageElectricsWebp from "../assets/categories/electrics.webp";
+import imageBodyPartsWebp from "../assets/categories/body-parts.webp";
 import { withBase } from "../utils/paths";
+
+export const faq = [
+  {
+    question: "Что нужно для подбора запчасти?",
+    answer:
+      "Сообщите марку, модель и год выпуска автомобиля, а также какую деталь ищете. Если есть VIN или артикул запчасти, отправьте их — это поможет точнее определить нужную деталь.",
+  },
+  {
+    question: "Можно ли подобрать запчасть без VIN?",
+    answer:
+      "Начать подбор можно с данных об автомобиле и описания детали. Для проверки совместимости могут понадобиться дополнительные сведения: двигатель, комплектация, артикул или фото старой запчасти.",
+  },
+  {
+    question: "Как узнать цену и наличие?",
+    answer:
+      "Позвоните нам или напишите в MAX. Уточним цену и наличие у поставщиков по вашему запросу.",
+  },
+  {
+    question: "Можно ли подобрать аналог оригинальной запчасти?",
+    answer:
+      "Да, подберём качественные аналоги и проверим, подходят ли они вашему автомобилю.",
+  },
+  {
+    question: "Как узнать срок поставки?",
+    answer:
+      "Срок уточняется у поставщика для конкретной запчасти. Сообщим его вместе с информацией о цене и наличии.",
+  },
+  {
+    question: "Куда отправить VIN, артикул или фото детали?",
+    answer:
+      "Напишите нам в MAX и приложите данные автомобиля или фотографии. Если удобнее обсудить запрос голосом — позвоните.",
+  },
+];
 
 export const brands = [
   {
     name: "Lada",
-    image: withBase("/assets/logos/lada.png"),
+    image: imageLadaPng,
   },
   {
     name: "Toyota",
-    image: withBase("/assets/logos/toyota-logo.png"),
+    image: imageToyotaLogoPng,
   },
   {
     name: "BMW",
-    image: withBase("/assets/logos/bmw-logo.png"),
+    image: imageBmwLogoPng,
   },
   {
     name: "Mazda",
-    image: withBase("/assets/logos/mazda-logo.png"),
+    image: imageMazdaLogoPng,
   },
   {
     name: "Kia",
-    image: withBase("/assets/logos/kia-logo.png"),
+    image: imageKiaLogoPng,
   },
   {
     name: "Hyundai",
-    image: withBase("/assets/logos/hyundai-logo.png"),
+    image: imageHyundaiLogoPng,
   },
   {
     name: "Volkswagen",
-    image: withBase("/assets/logos/volkswagen-logo.png"),
+    image: imageVolkswagenLogoPng,
   },
   {
     name: "Mercedes-Benz",
-    image: withBase("/assets/logos/mercedes-benz-logo.png"),
+    image: imageMercedesBenzLogoPng,
   },
   {
     name: "Chevrolet",
-    image: withBase("/assets/logos/chevrolet-logo.png"),
+    image: imageChevroletLogoPng,
   },
   {
     name: "Ford",
-    image: withBase("/assets/logos/ford-logo.png"),
+    image: imageFordLogoPng,
   },
   {
     name: "Honda",
-    image: withBase("/assets/logos/honda-logo.png"),
+    image: imageHondaLogoPng,
   },
   {
     name: "Nissan",
-    image: withBase("/assets/logos/nissan-logo.png"),
+    image: imageNissanLogoPng,
   },
 ];
 export const categories = [
   {
     name: "Тормозные колодки",
-    image: withBase("/assets/categories/brake-pads.webp"),
+    image: imageBrakePadsWebp,
   },
   {
     name: "Запчасти для ТО",
-    image: withBase("/assets/categories/maintenance-parts.webp"),
+    image: imageMaintenancePartsWebp,
   },
   {
     name: "Тормозные диски",
-    image: withBase("/assets/categories/brake-discs.webp"),
+    image: imageBrakeDiscsWebp,
   },
   {
     name: "Подвеска",
-    image: withBase("/assets/categories/suspension.webp"),
+    image: imageSuspensionWebp,
   },
   {
     name: "Рулевое управление",
-    image: withBase("/assets/categories/steering.webp"),
+    image: imageSteeringWebp,
   },
   {
     name: "Двигатель",
-    image: withBase("/assets/categories/engine.webp"),
+    image: imageEngineWebp,
   },
   {
     name: "Электрика",
-    image: withBase("/assets/categories/electrics.webp"),
+    image: imageElectricsWebp,
   },
   {
     name: "Кузовные",
-    image: withBase("/assets/categories/body-parts.webp"),
+    image: imageBodyPartsWebp,
   },
 ];
 export const benefits = [

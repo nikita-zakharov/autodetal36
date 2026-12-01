@@ -10,7 +10,7 @@ import { contacts } from "../../data/site";
       >Бесплатная доставка по Воронежу при заказе от 1000&nbsp;₽.</SectionHeading
     >
     <article class="location">
-      <div class="location-info">
+      <div class="location-info" data-reveal>
         <div class="kicker">
           <svg
             class="location-pin"
@@ -29,6 +29,7 @@ import { contacts } from "../../data/site";
         </div>
         <h3>{contacts.address}</h3>
         <p>{contacts.city}</p>
+        <p class="working-hours">Режим работы: {contacts.workingHours}</p>
         <a
           class="btn btn-ghost"
           href={contacts.routeUrl}
@@ -39,6 +40,7 @@ import { contacts } from "../../data/site";
       </div>
       <iframe
         class="location-map"
+        data-reveal
         id="pickup-map"
         src={contacts.mapUrl}
         title={`Пункт получения в Воронеже: ${contacts.address}`}
@@ -47,7 +49,7 @@ import { contacts } from "../../data/site";
         loading="lazy"
         allowfullscreen
         referrerpolicy="no-referrer-when-downgrade"></iframe>
-      <figure class="pickup-photo">
+      <figure class="pickup-photo" data-reveal>
         <button
           class="pickup-photo-open"
           type="button"
@@ -55,13 +57,26 @@ import { contacts } from "../../data/site";
           aria-haspopup="dialog"
           aria-controls="pickup-photo-dialog"
         >
-          <img
-            src={withBase("/assets/location-photo.png")}
-            alt="Павильоны перед жилым домом на улице Саврасова, 86 — место самовывоза заказов"
-            width="1824"
-            height="1368"
-            loading="lazy"
-          />
+          <picture>
+            <source
+              type="image/avif"
+              srcset={[400, 640, 960, 1280]
+                .map((width) => `${withBase(`/assets/location-photo-new-${width}.avif`)} ${width}w`)
+                .join(", ")}
+              sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 1200px) calc((100vw - 58px) / 2), 571px"
+            />
+            <img
+              src={withBase("/assets/location-photo-new-640.webp")}
+              srcset={[400, 640, 960, 1280]
+                .map((width) => `${withBase(`/assets/location-photo-new-${width}.webp`)} ${width}w`)
+                .join(", ")}
+              sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 1200px) calc((100vw - 58px) / 2), 571px"
+              alt="Павильон «АвтоДеталь36» на улице Саврасова, 86 — место самовывоза заказов"
+              width="1432"
+              height="1562"
+              loading="lazy"
+            />
+          </picture>
         </button>
         <figcaption>
           <h3>Место самовывоза</h3>

@@ -16,12 +16,25 @@ import { contacts } from "../data/site";
   >
     ×
   </button>
-  <img
-    src={withBase("/assets/location-photo.png")}
-    alt={`Место самовывоза: ${contacts.city}, ${contacts.address}, рядом с ЖК «Мандарин»`}
-    width="1824"
-    height="1368"
-    loading="lazy"
-  />
+  <picture>
+    <source
+      type="image/avif"
+      srcset={[640, 960, 1280, 1432]
+        .map((width) => `${withBase(`/assets/location-photo-new-${width}.avif`)} ${width}w`)
+        .join(", ")}
+      sizes="(max-aspect-ratio: 1432/1562) calc(100vw - 24px), calc((100dvh - 24px) * 0.9167733675)"
+    />
+    <img
+      src={withBase("/assets/location-photo-new-1432.webp")}
+      srcset={[640, 960, 1280, 1432]
+        .map((width) => `${withBase(`/assets/location-photo-new-${width}.webp`)} ${width}w`)
+        .join(", ")}
+      sizes="(max-aspect-ratio: 1432/1562) calc(100vw - 24px), calc((100dvh - 24px) * 0.9167733675)"
+      alt={`Павильон «АвтоДеталь36»: ${contacts.city}, ${contacts.address}, рядом с ЖК «Мандарин»`}
+      width="1432"
+      height="1562"
+      loading="lazy"
+    />
+  </picture>
 </dialog>
 <script src="../scripts/photo-dialog.js"></script>
